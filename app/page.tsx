@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRightIcon,
   BackpackIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   CheckIcon,
   CodeIcon,
   CopyIcon,
@@ -23,13 +25,24 @@ import {
   RocketIcon,
   SunIcon,
 } from "@radix-ui/react-icons";
-import { motion } from "motion/react";
+import { animate, motion } from "motion/react";
 
 type Theme = "light" | "dark";
 
 const email = "trarimehdi59@gmail.com";
 const githubUrl = "https://github.com/MehdiTrari";
 const linkedinUrl = "https://www.linkedin.com/in/mehdi-trari/";
+
+function YouTubeLogoIcon({ "aria-hidden": ariaHidden }: { "aria-hidden"?: boolean }) {
+  return (
+    <svg aria-hidden={ariaHidden} viewBox="0 0 24 24" focusable="false">
+      <path
+        fill="currentColor"
+        d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"
+      />
+    </svg>
+  );
+}
 
 const skillGroups = [
   {
@@ -66,28 +79,23 @@ const skillGroups = [
 
 const projects = [
   {
-    title: "Nexus Dashboard",
-    type: "League of Legends",
-    icon: DashboardIcon,
-    text: "Application web distribuée en .NET Aspire pour consulter un wiki de champions, analyser un compte joueur via l'API Riot Games et gérer des astuces communautaires.",
-    stack: [".NET 9", "Aspire", "Blazor", "SQL Server","Riot Games API", "Keycloak", "Docker"],
-    links: [{ href: "https://github.com/MehdiTrari/LoLProject", type: "repo" }],
-  },
-  {
-    title: "CSO SoloQ Leaderboard Bot",
-    type: "Bot Discord",
-    icon: DiscordLogoIcon,
-    text: "Bot Discord qui suit automatiquement le classement Solo/Duo des membres d'un serveur, avec leaderboard, commandes slash et panel interactif.",
-    stack: ["Node.js", "JavaScript", "Discord.js", "Riot Games API"],
-    links: [{ href: "https://github.com/MehdiTrari/BotDiscordCSO", type: "repo" }],
-  },
-  {
     title: "Roaming Lille",
     type: "Plateforme client",
     icon: GlobeIcon,
     text: "Site professionnel mis en production pour une activité de location saisonnière à Lille, avec catalogue, recherche avancée, multilingue et formulaire de contact.",
     stack: ["PHP 8", "Symfony 8", "PostgreSQL", "Twig", "Bootstrap", "Docker", "GitHub Actions"],
     links: [{ href: "https://roaminglille.com/", type: "site" }],
+  },
+  {
+    title: "DevSpot",
+    type: "Matching recruteurs / devs",
+    icon: PersonIcon,
+    text: "Application Symfony de mise en relation entre recruteurs et d\u00e9veloppeurs, avec profils, offres, messagerie temps r\u00e9el Mercure et matching IA en langage naturel fran\u00e7ais via CamemBERT.",
+    stack: ["Symfony 7", "PHP 8.3", "PostgreSQL", "Mercure", "Tailwind CSS", "Python ML", "CamemBERT", "CI/CD"],
+    links: [
+      { href: "https://devspot.software/", type: "site" },
+      { href: "https://github.com/MehdiTrari/DevSpot", type: "repo" },
+    ],
   },
   {
     title: "Pizzeria O'Trari",
@@ -99,6 +107,25 @@ const projects = [
       { href: "https://otraripizza.me/", type: "site" },
       { href: "https://github.com/MehdiTrari/PizzeriaSite", type: "repo" },
     ],
+  },
+  {
+    title: "Nexus Dashboard",
+    type: "League of Legends",
+    icon: DashboardIcon,
+    text: "Application web distribuée en .NET Aspire pour consulter un wiki de champions, analyser un compte joueur via l'API Riot Games et gérer des astuces communautaires.",
+    stack: [".NET 9", "Aspire", "Blazor", "SQL Server","Riot Games API", "Keycloak", "Docker"],
+    links: [
+      { href: "https://github.com/MehdiTrari/LoLProject", type: "repo" },
+      { href: "https://www.youtube.com/watch?v=0ujCTgUZrZI", type: "video" },
+    ],
+  },
+  {
+    title: "CSO SoloQ Leaderboard Bot",
+    type: "Bot Discord",
+    icon: DiscordLogoIcon,
+    text: "Bot Discord qui suit automatiquement le classement Solo/Duo des membres d'un serveur, avec leaderboard, commandes slash et panel interactif.",
+    stack: ["Node.js", "JavaScript", "Discord.js", "Riot Games API"],
+    links: [{ href: "https://github.com/MehdiTrari/BotDiscordCSO", type: "repo" }],
   },
 ];
 
@@ -247,6 +274,109 @@ function scrollToSection(event: React.MouseEvent<HTMLAnchorElement>, sectionId: 
 
 export default function Home() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const projectsRef = useRef<HTMLDivElement>(null);
+  const [activeProject, setActiveProject] = useState(0);
+  const scrollAnimation = useRef<ReturnType<typeof animate> | null>(null);
+  const drag = useRef<{
+    id: number; x: number; left: number; moved: boolean;
+    lastLeft: number; lastTime: number; velocity: number;
+  } | null>(null);
+  const suppressClick = useRef(false);
+
+  useEffect(() => () => { scrollAnimation.current?.stop(); }, []);
+
+  function goToProject(index: number) {
+    const container = projectsRef.current;
+    if (!container) return;
+    const cards = container.querySelectorAll<HTMLElement>(".project-card");
+    const target = Math.max(0, Math.min(index, projects.length - 1));
+    scrollAnimation.current?.stop();
+    container.dataset.moving = "true";
+    scrollAnimation.current = animate(container.scrollLeft, cards[target].offsetLeft - cards[0].offsetLeft, {
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.8,
+      ease: [0.25, 0.1, 0.25, 1],
+      onUpdate: (left) => { container.scrollLeft = left; },
+      onComplete: () => { delete container.dataset.moving; },
+    });
+  }
+
+  function startProjectDrag(event: React.PointerEvent<HTMLDivElement>) {
+    suppressClick.current = false;
+    if (event.pointerType === "touch") {
+      scrollAnimation.current?.stop();
+      delete event.currentTarget.dataset.moving;
+    }
+    if (event.pointerType !== "mouse" || event.button !== 0 ||
+      (event.target as HTMLElement).closest("a, button")) return;
+    const container = event.currentTarget;
+    scrollAnimation.current?.stop();
+    container.dataset.freeScroll = "true";
+    delete container.dataset.moving;
+    drag.current = {
+      id: event.pointerId, x: event.clientX, left: container.scrollLeft, moved: false,
+      lastLeft: container.scrollLeft, lastTime: performance.now(), velocity: 0,
+    };
+    container.setPointerCapture(event.pointerId);
+    container.dataset.dragging = "true";
+    event.preventDefault();
+  }
+
+  function moveProjectDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    const distance = event.clientX - gesture.x;
+    if (Math.abs(distance) > 5) gesture.moved = true;
+    event.currentTarget.scrollLeft = gesture.left - distance;
+    const now = performance.now();
+    const elapsed = now - gesture.lastTime;
+    if (elapsed > 0) {
+      const velocity = (event.currentTarget.scrollLeft - gesture.lastLeft) * 1000 / elapsed;
+      gesture.velocity = elapsed > 100 ? velocity : gesture.velocity * 0.35 + velocity * 0.65;
+    }
+    gesture.lastLeft = event.currentTarget.scrollLeft;
+    gesture.lastTime = now;
+  }
+
+  function endProjectDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const gesture = drag.current;
+    if (!gesture || gesture.id !== event.pointerId) return;
+    drag.current = null;
+    const container = event.currentTarget;
+    suppressClick.current = gesture.moved;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const velocity = performance.now() - gesture.lastTime > 100 || event.type !== "pointerup"
+      ? 0 : Math.max(-2200, Math.min(2200, gesture.velocity));
+    // Keep mouse scrolling free: restoring CSS snapping here would undo the inertial stop.
+    if (gesture.moved && !reducedMotion && Math.abs(velocity) > 10) {
+      container.dataset.moving = "true";
+      scrollAnimation.current = animate(container.scrollLeft, container.scrollLeft + velocity * 0.24, {
+        type: "inertia",
+        velocity,
+        power: 0.24,
+        timeConstant: 420,
+        restDelta: 0.5,
+        modifyTarget: (target) => Math.max(0, Math.min(container.scrollWidth - container.clientWidth, target)),
+        onUpdate: (left) => { container.scrollLeft = left; },
+        onComplete: () => { delete container.dataset.moving; },
+      });
+    }
+    delete container.dataset.dragging;
+    if (container.hasPointerCapture(event.pointerId)) container.releasePointerCapture(event.pointerId);
+  }
+
+  function syncActiveProject() {
+    const container = projectsRef.current;
+    if (!container) return;
+    const cards = Array.from(container.querySelectorAll<HTMLElement>(".project-card"));
+    const nearest = cards.reduce((best, card, index) =>
+      Math.abs(card.offsetLeft - cards[0].offsetLeft - container.scrollLeft) <
+      Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - container.scrollLeft) ? index : best, 0);
+    setActiveProject(nearest);
+  }
+
+  function scrollProjects(direction: "previous" | "next") {
+    goToProject(activeProject + (direction === "next" ? 1 : -1));
+  }
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -485,26 +615,67 @@ export default function Home() {
             <p className="section-kicker">Sélection</p>
             <h2>Projets phares</h2>
           </div>
-          <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">
-            GitHub <ExternalLinkIcon aria-hidden />
-          </a>
+          <div className="project-heading-actions">
+            <div className="carousel-controls" aria-label="Navigation des projets">
+              <button type="button" disabled={activeProject === 0} title={"Projet pr\u00e9c\u00e9dent"} onClick={() => scrollProjects("previous")} aria-label={"Projet pr\u00e9c\u00e9dent"}>
+                <ChevronLeftIcon aria-hidden />
+              </button>
+              <button type="button" disabled={activeProject === projects.length - 1} title="Projet suivant" onClick={() => scrollProjects("next")} aria-label="Projet suivant">
+                <ChevronRightIcon aria-hidden />
+              </button>
+            </div>
+            <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">
+              GitHub <ExternalLinkIcon aria-hidden />
+            </a>
+          </div>
         </div>
-        <div className="project-grid">
+        <div
+          className="project-grid"
+          ref={projectsRef}
+          onScroll={syncActiveProject}
+          onPointerDown={startProjectDrag}
+          onPointerMove={moveProjectDrag}
+          onPointerUp={endProjectDrag}
+          onPointerCancel={endProjectDrag}
+          onLostPointerCapture={endProjectDrag}
+          onWheel={() => {
+            scrollAnimation.current?.stop();
+            if (projectsRef.current) delete projectsRef.current.dataset.moving;
+          }}
+          onClickCapture={(event) => {
+            if (suppressClick.current) {
+              event.preventDefault();
+              event.stopPropagation();
+              suppressClick.current = false;
+            }
+          }}
+          role="region"
+          aria-roledescription="carrousel"
+          aria-label="Projets"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              scrollProjects(event.key === "ArrowRight" ? "next" : "previous");
+            }
+          }}
+        >
           {projects.map((project, index) => {
             const Icon = project.icon;
             return (
-              <motion.article
+              <article
                 className="project-card"
+                data-active={index === activeProject}
+                data-project={index}
                 key={project.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.22 }}
-                transition={{ duration: 0.26, delay: index * 0.04 }}
+                aria-label={`${index + 1} sur ${projects.length} : ${project.title}`}
+                onFocusCapture={() => goToProject(index)}
               >
                 <div className="project-topline">
                   <div className="project-icon">
                     <Icon aria-hidden />
                   </div>
+                  <span className="project-number" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
                   <div className="project-links">
                     {project.links.map((link) => (
                       <a
@@ -512,9 +683,21 @@ export default function Home() {
                         key={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`${link.type === "repo" ? "Voir le repo GitHub" : "Voir le site"} ${project.title}`}
+                        aria-label={`${
+                          link.type === "repo"
+                            ? "Voir le repo GitHub"
+                            : link.type === "video"
+                              ? "Voir la vid\u00e9o YouTube"
+                              : "Voir le site"
+                        } ${project.title}`}
                       >
-                        {link.type === "repo" ? <GitHubLogoIcon aria-hidden /> : <ExternalLinkIcon aria-hidden />}
+                        {link.type === "repo" ? (
+                          <GitHubLogoIcon aria-hidden />
+                        ) : link.type === "video" ? (
+                          <YouTubeLogoIcon aria-hidden />
+                        ) : (
+                          <ExternalLinkIcon aria-hidden />
+                        )}
                       </a>
                     ))}
                   </div>
@@ -527,9 +710,28 @@ export default function Home() {
                     <small key={item}>{item}</small>
                   ))}
                 </div>
-              </motion.article>
+              </article>
             );
           })}
+        </div>
+        <div className="carousel-footer">
+          <span className="carousel-count" aria-live="polite" aria-atomic="true">
+            <strong>{String(activeProject + 1).padStart(2, "0")}</strong>
+            <span aria-hidden> / </span>{String(projects.length).padStart(2, "0")}
+          </span>
+          <div className="carousel-pagination" aria-label="Choisir un projet">
+            {projects.map((project, index) => (
+              <button
+                key={project.title}
+                type="button"
+                aria-label={project.title}
+                title={project.title}
+                aria-current={index === activeProject ? "true" : undefined}
+                onClick={() => goToProject(index)}
+              ><span /></button>
+            ))}
+          </div>
+          <span className="carousel-caption" aria-hidden>{projects[activeProject].type}</span>
         </div>
       </section>
 

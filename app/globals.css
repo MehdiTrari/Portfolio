@@ -549,6 +549,49 @@ small {
   max-width: none;
 }
 
+.project-heading-actions,
+.carousel-controls {
+  align-items: center;
+  display: flex;
+  gap: 0.65rem;
+}
+
+.carousel-controls button {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  height: 42px;
+  justify-content: center;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+  width: 42px;
+}
+
+.carousel-controls button:hover {
+  background: var(--surface-solid);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.carousel-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none;
+}
+
+.carousel-controls button:not(:disabled):active {
+  transform: scale(0.92);
+}
+
+#projets :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .text-link {
   align-items: center;
   color: var(--brown-11);
@@ -670,24 +713,146 @@ small {
 }
 
 .project-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --card-width: min(660px, 68%);
+  display: flex;
+  gap: 1.5rem;
+  margin-inline: calc(clamp(1rem, 5vw, 5rem) * -1);
+  overflow-x: auto;
+  padding-block: 1.5rem 2.5rem;
+  position: relative;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+.project-grid[data-dragging="true"],
+.project-grid[data-free-scroll="true"],
+.project-grid[data-moving="true"] {
+  scroll-snap-type: none;
+}
+
+.project-grid[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.project-grid a {
+  cursor: pointer;
+}
+
+.project-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.project-grid::before,
+.project-grid::after {
+  content: "";
+  flex: 0 0 max(0px, calc((100% - var(--card-width)) / 2 - 1.5rem));
 }
 
 .project-card {
+  --project-accent: #467b88;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
+  border-top: 3px solid var(--project-accent);
+  flex: 0 0 var(--card-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   min-height: 420px;
-  padding: 1.15rem;
-  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  padding: 2rem;
+  scroll-snap-align: center;
+  opacity: 0.65;
+  transform: scale(0.95);
+  transform-origin: center;
+  transition: opacity 650ms ease, box-shadow 650ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1), background 650ms ease;
 }
 
-.project-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
-  box-shadow: var(--shadow);
-  transform: translateY(-5px);
+.project-card[data-project="1"] { --project-accent: #7978b8; }
+.project-card[data-project="2"] { --project-accent: #4e886b; }
+.project-card[data-project="3"] { --project-accent: #387eaa; }
+.project-card[data-project="4"] { --project-accent: #bc6b62; }
+
+.project-card[data-active="true"] {
+  background: var(--surface-solid);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--project-accent) 40%, transparent);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.project-card .stack-list {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.project-card h3 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 1.6rem;
+}
+
+.project-card .project-number {
+  color: var(--project-accent);
+  font-family: "Martian Mono", monospace;
+  font-size: 0.8rem;
+  margin-right: auto;
+  margin-left: 0.85rem;
+}
+
+.carousel-footer {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 1rem;
+}
+
+.carousel-count {
+  color: var(--muted);
+  flex-shrink: 0;
+  font: 0.8rem "Martian Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-count strong { color: var(--ink); }
+
+.carousel-pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.carousel-pagination button {
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 36px;
+  height: 44px;
+  cursor: pointer;
+  display: grid;
+  align-items: center;
+}
+
+.carousel-pagination button span {
+  background: var(--line);
+  border-radius: 2px;
+  height: 3px;
+  transition: background 250ms ease, height 250ms ease;
+}
+
+.carousel-pagination button[aria-current="true"] span,
+.carousel-pagination button:hover span {
+  background: var(--ink);
+  height: 5px;
+}
+
+.carousel-caption {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-left: auto;
+  text-align: right;
 }
 
 .project-topline {
@@ -731,6 +896,11 @@ small {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-2px);
+}
+
+.project-topline a svg {
+  height: 1rem;
+  width: 1rem;
 }
 
 .project-card p {
@@ -819,10 +989,6 @@ small {
 }
 
 @media (max-width: 1180px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .contact-links.compact .mail-link span {
     max-width: 132px;
     overflow: hidden;
@@ -861,6 +1027,12 @@ small {
   .contact {
     align-items: start;
     flex-direction: column;
+  }
+
+  .project-heading-actions {
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 1.25rem;
   }
 
   .contact {
@@ -914,7 +1086,30 @@ small {
   }
 
   .project-grid {
-    grid-template-columns: 1fr;
+    --card-width: 86%;
+    gap: 0.75rem;
+  }
+
+  .project-grid::before,
+  .project-grid::after {
+    flex-basis: calc(7% - 0.75rem);
+  }
+
+  .project-card {
+    padding: 1.25rem;
+  }
+
+  .project-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .carousel-footer {
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .carousel-caption {
+    display: none;
   }
 
   .hero-actions,
@@ -944,5 +1139,13 @@ small {
 
   .hero-facts {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .carousel-pagination button span,
+  .carousel-controls button {
+    transition: none;
   }
 }
