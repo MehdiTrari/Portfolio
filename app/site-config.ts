@@ -1,3 +1,5 @@
+import { profile } from "./profile";
+
 const defaultSiteUrl = "https://mehditrari.com";
 
 function normalizeSiteUrl(value: string) {
@@ -10,11 +12,13 @@ export function getSiteUrl() {
 }
 
 export const siteConfig = {
-  name: "Mehdi Trari",
+  name: profile.name,
   title: "Mehdi Trari | Portfolio",
-  description:
-    "Portfolio de Mehdi Trari, développeur full-stack orienté back-end PHP/Symfony avec une culture cyber et AppSec.",
-  location: "Lille, France",
+  descriptions: {
+    fr: "Mehdi Trari, développeur PHP/Symfony et full-stack, diplômé du Master Cyber de l’Université Catholique de Lille. Actuellement en recherche d’emploi.",
+    en: "Mehdi Trari, PHP/Symfony and full-stack developer with a Master’s in Cybersecurity from Université Catholique de Lille. Open to work.",
+  },
+  location: profile.location,
   canonicalHost: "mehditrari.com",
   siteUrl: getSiteUrl(),
 };
