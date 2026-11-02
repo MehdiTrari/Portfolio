@@ -31,6 +31,7 @@ Les dernières instructions explicites de Mehdi priment sur ces documents. Un CV
 3. Vérifier les deux langues : contenu, boutons, textes alternatifs, messages et métadonnées. Conserver les noms propres et les technologies.
 4. Respecter les niveaux du CV : PHP/Symfony comme axe principal ; Docker et GitLab CI/CD pratiqués régulièrement chez sweeek, automatisation des releases, première expérience de Kubernetes ; AWS comme notions ; .NET/Blazor comme projet académique. Ne pas présenter Mehdi comme expert pentest.
 5. Conserver les stages et alternances dans l’historique. Ne pas rétablir un statut d’alternant ou d’étudiant après l’obtention du Master et la fin de la CNAM en septembre 2026, sauf nouvelle instruction de Mehdi.
+6. Garder la recherche d’emploi et l’ouverture aux missions freelance. À la demande explicite de Mehdi le 2 novembre 2026, ne pas afficher de mention de création en cours ni de validation administrative sur le site. Cela ne confirme pas une date d’immatriculation ou une forme juridique : ne pas en inventer.
 
 ## Implémentation et vérification
 

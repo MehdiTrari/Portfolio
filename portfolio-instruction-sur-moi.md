@@ -1,11 +1,13 @@
 # Profil de Mehdi Trari
 
-Référence éditoriale du portfolio. Dernière confirmation par Mehdi : **1er novembre 2026**. Sources : ses instructions et le CV fourni pour cette mise à jour. Les instructions récentes corrigent les anciennes formulations du site ou du CV.
+Référence éditoriale du portfolio. Dernière confirmation par Mehdi : **2 novembre 2026**. Sources : ses instructions, son CV et la capture du suivi de sa formalité de création d’entreprise. Les instructions récentes corrigent les anciennes formulations du site ou du CV.
 
 ## Situation actuelle
 
 - **25 ans**, déclaré par Mehdi ; date de naissance non communiquée. Ne pas extrapoler de date d’anniversaire.
 - **En recherche d’emploi**, notamment en développement PHP/Symfony, back-end ou full-stack.
+- **Ouvert aux missions freelance** de développement web, en complément de la recherche d’emploi : sites, applications métier, API et évolution d’applications existantes.
+- **Présentation publique du freelance** : Mehdi demande explicitement le 2 novembre 2026 de présenter son ouverture aux missions freelance sans mention de création en cours ou de validation administrative. Pour mémoire interne, il avait indiqué avoir déposé sa demande ; aucune date de validation ou forme juridique n’est confirmée. Ne pas publier les identifiants administratifs de la capture ni inventer de statut juridique.
 - **Master Cyber obtenu**, Université Catholique de Lille (« la Catho »), cursus 2024–2026.
 - **Alternance à la CNAM terminée en septembre 2026**. Ne plus présenter cette expérience comme un poste actuel.
 - Localisation affichée : Lille, France. Ne pas inventer de mobilité, de préférence de contrat ou de disponibilité immédiate.
@@ -47,11 +49,11 @@ Développeur full-stack avec une orientation principale **PHP/Symfony**, une exp
 
 ## Texte de référence
 
-> Développeur full-stack orienté back-end PHP/Symfony, diplômé du Master Cyber de l’Université Catholique de Lille, je recherche un emploi après la fin de mon alternance à la CNAM. Mon parcours associe développement d’applications métier, tests, maintenance et sécurité applicative.
+> Développeur full-stack orienté back-end PHP/Symfony, diplômé du Master Cyber de l’Université Catholique de Lille, je recherche un emploi et suis également ouvert aux missions freelance. Mon parcours associe développement d’applications métier, tests, maintenance et sécurité applicative.
 
 Version anglaise :
 
-> I am a full-stack developer focused on PHP/Symfony back-end development, with a Master’s degree in Cybersecurity from Université Catholique de Lille. After completing my apprenticeship at CNAM, I am looking for a developer role combining business applications, software quality and application security.
+> I am a full-stack developer focused on PHP/Symfony back-end development, with a Master’s degree in Cybersecurity from Université Catholique de Lille. I am looking for a developer role and am also open to freelance projects. My background combines business applications, software quality and application security.
 
 ## Règles de mise à jour
 

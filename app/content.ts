@@ -28,8 +28,8 @@ const fr = {
   hero: {
     role: "Développeur full-stack",
     title: "Orienté back-end PHP/Symfony, avec une sensibilité AppSec.",
-    intro: "Diplômé du Master Cyber de l’Université Catholique de Lille, je recherche un emploi en développement PHP/Symfony ou full-stack après la fin de mon alternance à la CNAM.",
-    projects: "Voir mes projets", contact: "Me contacter", status: "En recherche d’emploi",
+    intro: "Diplômé du Master Cyber de l’Université Catholique de Lille, je recherche un emploi en développement PHP/Symfony ou full-stack après la fin de mon alternance à la CNAM. Je suis également ouvert aux missions freelance.",
+    projects: "Voir mes projets", contact: "Me contacter", status: "Emploi & missions freelance",
     summary: "Développeur full-stack orienté back-end PHP/Symfony et sécurité applicative.",
     age: `${profile.age} ans`, location: profile.location,
     mainStack: "socle principal", experience: "3 ans", experienceDetail: "stage + alternances",
@@ -38,7 +38,7 @@ const fr = {
   about: {
     title: "Un profil full-stack avec un socle back-end net.",
     paragraphs: [
-      `À ${profile.age} ans, je suis diplômé du ${profile.education} de l’Université Catholique de Lille (${profile.educationPeriod}). Je recherche aujourd’hui un poste de développeur PHP/Symfony, back-end ou full-stack.`,
+      `À ${profile.age} ans, je suis diplômé du ${profile.education} de l’Université Catholique de Lille (${profile.educationPeriod}). Je recherche un poste de développeur PHP/Symfony, back-end ou full-stack et je suis également ouvert aux missions freelance.`,
       "De septembre 2024 à septembre 2026, j’ai travaillé à la CNAM (Assurance Maladie), à Valenciennes, comme assistant projet et développeur Symfony/PHP en alternance : applications intranet de gestion, conception back-end, contribution front-end et maintenance corrective et évolutive.",
       "Chez sweeek (2023–2024), en alternance full-stack Symfony et Angular, j’ai utilisé régulièrement Docker, travaillé avec GitLab CI/CD et automatisé les releases. J’ai également été amené à intervenir sur Kubernetes. Mon stage chez Falk Esport (2023), avec Laravel, a complété cette expérience en développement web.",
     ],
@@ -117,7 +117,8 @@ const fr = {
     { title: "Back-end solide", text: "Orientation PHP/Symfony claire, avec une capacité à intervenir aussi sur le front, les tests et la livraison." },
     { title: "Culture cyber", text: "Master Cyber obtenu et certification CSNA Stormshield, avec une pratique des CTF, des labs et de la sécurité applicative." },
   ],
-  contactTitle: "En recherche d’emploi en développement PHP/Symfony ou full-stack.",
+  contactTitle: "Un poste ou un projet freelance à me proposer ?",
+  contactDescription: "Je recherche un emploi en développement PHP/Symfony ou full-stack. Vous avez un projet web ? Échangeons sur la création ou l’évolution de votre site, de votre application métier ou de vos API.",
 };
 
 const en: typeof fr = {
@@ -139,8 +140,8 @@ const en: typeof fr = {
   },
   hero: {
     role: "Full-stack developer", title: "Focused on PHP/Symfony back-end development, with an AppSec mindset.",
-    intro: "With a Master’s degree in Cybersecurity from Université Catholique de Lille, I am looking for a PHP/Symfony or full-stack developer role after completing my apprenticeship at CNAM.",
-    projects: "Explore my projects", contact: "Get in touch", status: "Open to work",
+    intro: "With a Master’s degree in Cybersecurity from Université Catholique de Lille, I am looking for a PHP/Symfony or full-stack developer role after completing my apprenticeship at CNAM. I am also open to freelance projects.",
+    projects: "Explore my projects", contact: "Get in touch", status: "Job opportunities & freelance",
     summary: "Full-stack developer focused on PHP/Symfony back-end development and application security.",
     age: `${profile.age} years old`, location: profile.location,
     mainStack: "core expertise", experience: "3 years", experienceDetail: "internship + apprenticeships",
@@ -149,7 +150,7 @@ const en: typeof fr = {
   about: {
     title: "A full-stack profile with a strong back-end foundation.",
     paragraphs: [
-      `I am ${profile.age} and hold a Master’s degree in Cybersecurity from ${profile.university} (${profile.educationPeriod}). I am now looking for a PHP/Symfony, back-end or full-stack developer role.`,
+      `I am ${profile.age} and hold a Master’s degree in Cybersecurity from ${profile.university} (${profile.educationPeriod}). I am looking for a PHP/Symfony, back-end or full-stack developer role and am also open to freelance projects.`,
       "From September 2024 to September 2026, I worked at CNAM (France’s national health insurance body) in Valenciennes as a project assistant and Symfony/PHP developer through an apprenticeship. My work covered business intranet applications, back-end development, front-end contributions and corrective and adaptive maintenance.",
       "During my full-stack apprenticeship at sweeek (2023–2024), using Symfony and Angular, I regularly worked with Docker and GitLab CI/CD and automated releases. I also gained hands-on experience with Kubernetes. My internship at Falk Esport (2023), using Laravel, added to this web development experience.",
     ],
@@ -185,7 +186,8 @@ const en: typeof fr = {
     { title: "Strong back-end skills", text: "A clear PHP/Symfony focus, with the ability to contribute to front-end development, testing and delivery." },
     { title: "Security awareness", text: "A completed Master’s in Cybersecurity and CSNA Stormshield certification, supported by CTFs, labs and application security practice." },
   ],
-  contactTitle: "Looking for a PHP/Symfony or full-stack developer role.",
+  contactTitle: "Have a job opportunity or a freelance project?",
+  contactDescription: "I am looking for a PHP/Symfony or full-stack developer role. Have a web project in mind? Let’s discuss building or improving your website, business application or APIs.",
 };
 
 export const content = { fr, en };

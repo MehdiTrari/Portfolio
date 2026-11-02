@@ -1178,6 +1178,14 @@ small {
   max-width: 860px;
 }
 
+.contact-description {
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 1.5rem 0 0;
+  max-width: 65ch;
+}
+
+
 .icon-link {
   background: var(--surface);
   border: 1px solid var(--line);

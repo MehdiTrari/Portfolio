@@ -15,8 +15,8 @@ export const siteConfig = {
   name: profile.name,
   title: "Mehdi Trari | Portfolio",
   descriptions: {
-    fr: "Mehdi Trari, développeur PHP/Symfony et full-stack, diplômé du Master Cyber de l’Université Catholique de Lille. Actuellement en recherche d’emploi.",
-    en: "Mehdi Trari, PHP/Symfony and full-stack developer with a Master’s in Cybersecurity from Université Catholique de Lille. Open to work.",
+    fr: "Mehdi Trari, développeur PHP/Symfony et full-stack, diplômé du Master Cyber de l’Université Catholique de Lille. En recherche d’emploi et ouvert aux missions freelance.",
+    en: "Mehdi Trari, PHP/Symfony and full-stack developer with a Master’s in Cybersecurity from Université Catholique de Lille. Open to job opportunities and freelance projects.",
   },
   location: profile.location,
   canonicalHost: "mehditrari.com",

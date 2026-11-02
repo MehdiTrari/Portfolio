@@ -657,6 +657,7 @@ export default function Portfolio({ locale }: { locale: Locale }) {
           <div>
             <p className="section-kicker">{t.nav.contact}</p>
             <h2>{t.contactTitle}</h2>
+            <p className="contact-description">{t.contactDescription}</p>
           </div>
           <ContactLinks locale={locale} />
         </section>

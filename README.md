@@ -1,6 +1,6 @@
 # Portfolio Mehdi Trari
 
-Portfolio personnel de Mehdi Trari, développeur full-stack orienté back-end PHP/Symfony, diplômé du Master Cyber de l’Université Catholique de Lille et en recherche d’emploi.
+Portfolio personnel de Mehdi Trari, développeur full-stack orienté back-end PHP/Symfony, diplômé du Master Cyber de l’Université Catholique de Lille, en recherche d’emploi et ouvert aux missions freelance.
 
 Le site présente le profil, les compétences, cinq projets et les coordonnées. Il est disponible en français sur `/` et en anglais sur `/en`, via un bouton de langue dans l’en-tête, y compris sur mobile.
 
