@@ -39,11 +39,14 @@ Autres éléments du CV : certification **CSNA Stormshield**, français langue m
 Développeur full-stack avec une orientation principale **PHP/Symfony**, une expérience des applications métier et une culture de la sécurité applicative.
 
 - Back-end : Symfony/PHP, Doctrine, API REST, SQL/PostgreSQL/MySQL ; Laravel lors du stage.
-- Front-end : Angular, JavaScript/TypeScript, Twig, Tailwind CSS.
+- Front-end : Angular, Vue.js, React/Next.js sur le portfolio, JavaScript/TypeScript, Twig, Tailwind CSS ; Blazor dans Nexus Dashboard.
 - Tests : Panther, Playwright ; PHPUnit et xUnit dans les projets documentés.
 - Systèmes : Linux/Ubuntu, Bash, Git/GitHub/GitLab.
 - DevOps : usage régulier de **Docker et GitLab CI/CD chez sweeek**, **automatisation des releases** et **premières interventions sur Kubernetes**, précisés par Mehdi le 1er novembre 2026. AWS reste présenté comme des notions. Ne pas transformer la pratique de Kubernetes en expertise infrastructure.
-- Java : POO dans des projets académiques. C#/.NET/Blazor : projet académique Nexus Dashboard.
+- Java / Spring : projet personnel de boutique MyPhone avec Angular, mentionné par Mehdi dans ses échanges de candidature de décembre 2026 ; précédemment POO en projets académiques. C#/.NET/Blazor : projet académique Nexus Dashboard.
+- Données et API : SQL, PostgreSQL, MySQL ; SQL Server et Keycloak/OIDC dans Nexus Dashboard ; Mercure pour la messagerie temps réel de DevSpot ; Node.js/Discord.js pour le bot CSO.
+- Python : pratique importante pendant les études, notamment des jeux avec Pygame, et intégration Python/CamemBERT au projet Symfony DevSpot.
+- Outils d’assistance IA : GitHub Copilot (trois ans d’utilisation déclarés), Codex et Claude Code. Les présenter comme des outils pratiqués, sans inventer d’expertise en entraînement de modèles.
 - Projet : Jira, méthodes agiles, travail d’équipe.
 - Cyber : Master obtenu, CTF et labs, Airbus CyberRange, Exegol, VPN Linux, vulnérabilités web, bonnes pratiques OWASP, contrôle d’accès et sécurité des API. Ces pratiques sont décrites dans le contexte existant du portfolio ; elles ne constituent pas une expérience professionnelle de pentester.
 
@@ -56,5 +59,7 @@ Version anglaise :
 > I am a full-stack developer focused on PHP/Symfony back-end development, with a Master’s degree in Cybersecurity from Université Catholique de Lille. I am looking for a developer role and am also open to freelance projects. My background combines business applications, software quality and application security.
 
 ## Règles de mise à jour
+
+Inventaire des technologies complété le **17 décembre 2026** à partir du dépôt et des déclarations de Mehdi dans les chats « CV et lettre en anglais » (16 décembre : expérience Vue.js/Laravel, Python/Pygame/DevSpot, GitHub Copilot, Codex et Claude Code) et « Postuler à deux offres PHP Symfony » (17 décembre : MyPhone en Java/Spring et Angular). Les technologies demandées dans les offres d’emploi ne sont pas des compétences de Mehdi par défaut. La simple expérimentation de « Laravel Rust » ne confirme pas une maîtrise du langage Rust.
 
 Modifier `app/profile.ts` pour les coordonnées et l’âge ; `app/content.ts` pour les textes FR/EN ; `app/site-config.ts` pour les descriptions SEO. Synchroniser ce document lorsqu’un fait change. Ne pas inventer de résultats chiffrés, de titre senior, de statut d’expert ou de nouvelles expériences.

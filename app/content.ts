@@ -1,6 +1,6 @@
 import {
   BackpackIcon, StackIcon, ColorWheelIcon, DashboardIcon, DiscordLogoIcon, GearIcon,
-  GlobeIcon, LockClosedIcon, PersonIcon, ReaderIcon, RocketIcon,
+  GlobeIcon, LockClosedIcon, PersonIcon, ReaderIcon, RocketIcon, LayersIcon, MagicWandIcon,
 } from "@radix-ui/react-icons";
 import { profile } from "./profile";
 
@@ -45,12 +45,14 @@ const fr = {
   },
   skillsTitle: "Ce que je peux apporter à une équipe technique.",
   skillGroups: [
-    { title: "Back-end", icon: StackIcon, items: ["PHP", "Symfony", "Doctrine ORM", ".NET / Blazor (projet académique)", "API REST", "SQL"] },
-    { title: "Front-end", icon: ColorWheelIcon, items: ["Angular", "TypeScript", "JavaScript", "Twig", "Tailwind CSS"] },
+    { title: "Back-end", icon: StackIcon, items: ["PHP", "Symfony", "Laravel", "Doctrine ORM", "Node.js (projets)", "Java / Spring (projet personnel)", "C# / .NET (projet académique)"] },
+    { title: "Front-end", icon: ColorWheelIcon, items: ["Angular", "Vue.js", "React / Next.js (portfolio)", "TypeScript", "JavaScript", "Twig", "Tailwind CSS", "Blazor (projet académique)"] },
     { title: "Tests & qualité", icon: GearIcon, items: ["Panther", "Playwright", "xUnit", "PHPUnit", "tests E2E", "maintenance évolutive"] },
-    { title: "Systèmes & DevOps", icon: RocketIcon, items: ["Linux / Ubuntu", "Bash", "Git", "GitLab CI/CD", "Docker", "automatisation des releases", "Kubernetes (première expérience)", "AWS (notions)"] },
+    { title: "Systèmes & DevOps", icon: RocketIcon, items: ["Linux / Ubuntu", "Bash", "Git", "GitLab CI/CD", "GitHub Actions", "Docker / Compose", "automatisation des releases", "Kubernetes (première expérience)", "AWS (notions)"] },
     { title: "Cybersécurité", icon: LockClosedIcon, items: ["Master Cyber obtenu", "CSNA Stormshield", "AppSec", "CTF", "OWASP", "contrôle d’accès", "sécurité API"] },
     { title: "Projet & langues", icon: ReaderIcon, items: ["Jira", "méthodes agiles", "applications métier", "travail d’équipe", "français natif", "anglais B2"] },
+    { title: "Données & API", icon: LayersIcon, items: ["SQL", "PostgreSQL", "MySQL", "SQL Server (projet académique)", "API REST", "Mercure", "Keycloak / OIDC (projet académique)"] },
+    { title: "Python & outils IA", icon: MagicWandIcon, items: ["Python (études et projets)", "Pygame", "CamemBERT (DevSpot)", "GitHub Copilot", "Codex", "Claude Code"] },
   ],
   cyber: {
     kicker: "Cybersécurité & AppSec", title: "Une culture cyber au service du développement.",
@@ -157,12 +159,14 @@ const en: typeof fr = {
   },
   skillsTitle: "What I can bring to a technical team.",
   skillGroups: [
-    { ...fr.skillGroups[0], items: ["PHP", "Symfony", "Doctrine ORM", ".NET / Blazor (academic project)", "REST APIs", "SQL"] },
-    { ...fr.skillGroups[1] },
+    { ...fr.skillGroups[0], items: ["PHP", "Symfony", "Laravel", "Doctrine ORM", "Node.js (projects)", "Java / Spring (personal project)", "C# / .NET (academic project)"] },
+    { ...fr.skillGroups[1], items: ["Angular", "Vue.js", "React / Next.js (portfolio)", "TypeScript", "JavaScript", "Twig", "Tailwind CSS", "Blazor (academic project)"] },
     { ...fr.skillGroups[2], title: "Testing & quality", items: ["Panther", "Playwright", "xUnit", "PHPUnit", "E2E testing", "adaptive maintenance"] },
-    { ...fr.skillGroups[3], title: "Systems & DevOps", items: ["Linux / Ubuntu", "Bash", "Git", "GitLab CI/CD", "Docker", "release automation", "Kubernetes (initial experience)", "AWS (fundamentals)"] },
+    { ...fr.skillGroups[3], title: "Systems & DevOps", items: ["Linux / Ubuntu", "Bash", "Git", "GitLab CI/CD", "GitHub Actions", "Docker / Compose", "release automation", "Kubernetes (initial experience)", "AWS (fundamentals)"] },
     { ...fr.skillGroups[4], title: "Cybersecurity", items: ["Master’s in Cybersecurity", "CSNA Stormshield", "AppSec", "CTF", "OWASP", "access control", "API security"] },
     { ...fr.skillGroups[5], title: "Projects & languages", items: ["Jira", "agile methods", "business applications", "teamwork", "native French", "English B2"] },
+    { ...fr.skillGroups[6], title: "Data & APIs", items: ["SQL", "PostgreSQL", "MySQL", "SQL Server (academic project)", "REST APIs", "Mercure", "Keycloak / OIDC (academic project)"] },
+    { ...fr.skillGroups[7], title: "Python & AI tools", items: ["Python (studies and projects)", "Pygame", "CamemBERT (DevSpot)", "GitHub Copilot", "Codex", "Claude Code"] },
   ],
   cyber: {
     kicker: "Cybersecurity & AppSec", title: "A security mindset applied to development.",
